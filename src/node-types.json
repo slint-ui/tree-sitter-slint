@@ -1438,6 +1438,14 @@
           {
             "type": "from",
             "named": false
+          },
+          {
+            "type": "gradient_color_space",
+            "named": true
+          },
+          {
+            "type": "in",
+            "named": false
           }
         ]
       },
@@ -1457,6 +1465,16 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "color_space": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "gradient_color_space",
             "named": true
           }
         ]
@@ -1547,6 +1565,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "gradient_color_space",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "if_expr",
@@ -3384,6 +3407,10 @@
     "named": false
   },
   {
+    "type": "hsl",
+    "named": false
+  },
+  {
     "type": "if",
     "named": false
   },
@@ -3461,6 +3488,14 @@
     "named": false
   },
   {
+    "type": "oklab",
+    "named": false
+  },
+  {
+    "type": "oklch",
+    "named": false
+  },
+  {
     "type": "out",
     "named": false
   },
@@ -3526,6 +3561,10 @@
   },
   {
     "type": "slot",
+    "named": false
+  },
+  {
+    "type": "srgb",
     "named": false
   },
   {
