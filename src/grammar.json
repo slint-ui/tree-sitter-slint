@@ -1588,6 +1588,18 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "default"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "STRING",
           "value": "slot"
         },
@@ -1602,28 +1614,43 @@
                   "value": "<"
                 },
                 {
-                  "type": "FIELD",
-                  "name": "type",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "user_type_identifier"
-                  }
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": "."
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "user_type_identifier"
-                      }
-                    ]
-                  }
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "*"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_slot_type"
+                    },
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": "["
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "STRING",
+                              "value": "*"
+                            },
+                            {
+                              "type": "SYMBOL",
+                              "name": "_slot_type"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "]"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "type": "STRING",
@@ -1662,13 +1689,51 @@
                   "type": "FIELD",
                   "name": "default",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "component"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "component"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "slot_element_list"
+                      }
+                    ]
                   }
                 }
               ]
             }
           ]
+        }
+      ]
+    },
+    "_slot_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "user_type_identifier"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "."
+              },
+              {
+                "type": "SYMBOL",
+                "name": "user_type_identifier"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1684,6 +1749,15 @@
           "content": {
             "type": "STRING",
             "value": "slot"
+          },
+          "named": true,
+          "value": "simple_identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "default"
           },
           "named": true,
           "value": "simple_identifier"
@@ -1711,6 +1785,15 @@
           "content": {
             "type": "STRING",
             "value": "slot"
+          },
+          "named": true,
+          "value": "user_type_identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "default"
           },
           "named": true,
           "value": "user_type_identifier"
@@ -1760,8 +1843,32 @@
                   "value": "}"
                 }
               ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "slot_element_list"
             }
           ]
+        }
+      ]
+    },
+    "slot_element_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "component"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "]"
         }
       ]
     },

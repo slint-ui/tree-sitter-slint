@@ -2374,6 +2374,10 @@
         {
           "type": "component",
           "named": true
+        },
+        {
+          "type": "slot_element_list",
+          "named": true
         }
       ]
     }
@@ -2388,6 +2392,10 @@
         "types": [
           {
             "type": "component",
+            "named": true
+          },
+          {
+            "type": "slot_element_list",
             "named": true
           }
         ]
@@ -2419,6 +2427,21 @@
       "types": [
         {
           "type": "user_type_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "slot_element_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "component",
           "named": true
         }
       ]
@@ -3220,6 +3243,10 @@
   },
   {
     "type": "cubic-bezier",
+    "named": false
+  },
+  {
+    "type": "default",
     "named": false
   },
   {
