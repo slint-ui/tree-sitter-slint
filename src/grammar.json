@@ -2827,6 +2827,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "from_json_call"
+          },
+          {
+            "type": "SYMBOL",
             "name": "reference_identifier"
           },
           {
@@ -4711,6 +4715,35 @@
         }
       ]
     },
+    "from_json_call": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "from_json_identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "path",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string_value"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
     "typed_identifier": {
       "type": "SEQ",
       "members": [
@@ -5663,6 +5696,19 @@
         {
           "type": "STRING",
           "value": "@conic_gradient"
+        }
+      ]
+    },
+    "from_json_identifier": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "@from-json"
+        },
+        {
+          "type": "STRING",
+          "value": "@from_json"
         }
       ]
     },
